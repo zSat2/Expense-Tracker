@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="15" xmlns:fx="http://javafx.com/fxml" 
+      fx:controller="com.expensetracker.ui.MainViewController"
+      styleClass="main-container">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+
+
+    <Text text="Add New Expense" styleClass="section-header">
+        <font>
+            <Font name="System Bold" size="18"/>
+        </font>
+    </Text>
+
+    <GridPane vgap="10" hgap="15" styleClass="form-grid">
+        <columnConstraints>
+            <ColumnConstraints minWidth="100" prefWidth="120"/>
+            <ColumnConstraints prefWidth="300" hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Date:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="form-label"/>
+        <DatePicker fx:id="datePicker" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="form-field"/>
+
+        <Label text="Description:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="form-label"/>
+        <TextField fx:id="descriptionField" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="form-field"
+                  promptText="Enter expense description"/>
+
+        <Label text="Amount:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="form-label"/>
+        <TextField fx:id="amountField" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="form-field"
+                  promptText="Enter amount"/>
+
+        <Label text="Category:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="form-label"/>
+        <ComboBox fx:id="categoryComboBox" GridPane.columnIndex="1" GridPane.rowIndex="3" 
+                  styleClass="form-field" prefWidth="Infinity"/>
+
+        <Label text="Notes:" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="form-label"/>
+        <TextArea fx:id="notesArea" GridPane.columnIndex="1" GridPane.rowIndex="4" 
+                  styleClass="form-field" prefRowCount="3" promptText="Add any additional notes"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button fx:id="addButton" text="Add Expense" onAction="#handleAddExpense" 
+                styleClass="button-primary"/>
+        <Button fx:id="updateButton" text="Update Expense" onAction="#handleUpdateExpense" 
+                disable="true" styleClass="button-secondary"/>
+        <Button fx:id="deleteButton" text="Delete Expense" onAction="#handleDeleteExpense" 
+                disable="true" styleClass="button-danger"/>
+    </HBox>
+
+    <Separator/>
+
+    <Text text="Recent Expenses" styleClass="section-header">
+        <font>
+            <Font name="System Bold" size="18"/>
+        </font>
+    </Text>
+
+    <TableView fx:id="expenseTable" VBox.vgrow="ALWAYS" styleClass="expense-table">
+        <columns>
+            <TableColumn fx:id="dateColumn" text="Date" prefWidth="150"/>
+            <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="250"/>
+            <TableColumn fx:id="amountColumn" text="Amount" prefWidth="120"/>
+            <TableColumn fx:id="categoryColumn" text="Category" prefWidth="150"/>
+        </columns>
+        <placeholder>
+            <Label text="No expenses recorded yet"/>
+        </placeholder>
+    </TableView>
+
+</VBox>

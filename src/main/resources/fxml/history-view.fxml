@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="15" xmlns:fx="http://javafx.com/fxml" 
+      fx:controller="com.expensetracker.ui.HistoryViewController"
+      styleClass="main-container">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+
+
+    <Text text="Expense History and Analytics" styleClass="section-header">
+        <font>
+            <Font name="System Bold" size="24"/>
+        </font>
+    </Text>
+
+    <GridPane styleClass="filter-section" hgap="10" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="100"/>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="150"/>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="50"/>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="150"/>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="100"/>
+        </columnConstraints>
+
+        <Label text="Date Range:" GridPane.columnIndex="0" styleClass="filter-label"/>
+        <DatePicker fx:id="startDatePicker" GridPane.columnIndex="1" styleClass="date-picker"/>
+        <Label text="to" GridPane.columnIndex="2" styleClass="filter-label" alignment="CENTER"/>
+        <DatePicker fx:id="endDatePicker" GridPane.columnIndex="3" styleClass="date-picker"/>
+        <Button text="Apply Filter" onAction="#handleApplyFilter" 
+                GridPane.columnIndex="4" styleClass="button-primary"/>
+                
+        <ComboBox fx:id="periodComboBox" promptText="Quick Select Period" 
+                  GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="2"/>
+    </GridPane>
+
+    <TabPane styleClass="history-tabs" VBox.vgrow="ALWAYS">
+        <Tab text="Expenses List" closable="false">
+            <VBox spacing="10">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label fx:id="totalExpensesLabel" styleClass="total-amount-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="searchField" promptText="Search expenses..." 
+                             styleClass="search-field"/>
+                </HBox>
+                
+                <TableView fx:id="expenseTable" VBox.vgrow="ALWAYS" styleClass="expense-table">
+                    <columns>
+                        <TableColumn fx:id="dateColumn" text="Date" prefWidth="150"/>
+                        <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="250"/>
+                        <TableColumn fx:id="amountColumn" text="Amount" prefWidth="120"/>
+                        <TableColumn fx:id="categoryColumn" text="Category" prefWidth="150"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No expenses found for the selected period"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </Tab>
+        
+        <Tab text="Category Analysis" closable="false">
+            <SplitPane dividerPositions="0.5">
+                <VBox spacing="10">
+                    <Text text="Category Breakdown" styleClass="subsection-header">
+                        <font>
+                            <Font name="System Bold" size="16"/>
+                        </font>
+                    </Text>
+                    <PieChart fx:id="categoryPieChart" VBox.vgrow="ALWAYS"/>
+                </VBox>
+                <VBox spacing="10">
+                    <Text text="Category Details" styleClass="subsection-header">
+                        <font>
+                            <Font name="System Bold" size="16"/>
+                        </font>
+                    </Text>
+                    <TableView fx:id="categoryTable" VBox.vgrow="ALWAYS" styleClass="category-table">
+                        <columns>
+                            <TableColumn fx:id="categoryNameColumn" text="Category" prefWidth="200"/>
+                            <TableColumn fx:id="totalAmountColumn" text="Total Amount" prefWidth="150"/>
+                            <TableColumn fx:id="percentageColumn" text="Percentage" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </SplitPane>
+        </Tab>
+        
+        <Tab text="Trend Analysis" closable="false">
+            <VBox spacing="10">
+                <Text text="Expense Trends" styleClass="subsection-header">
+                    <font>
+                        <Font name="System Bold" size="16"/>
+                    </font>
+                </Text>
+                <LineChart fx:id="trendChart" VBox.vgrow="ALWAYS">
+                    <xAxis>
+                        <CategoryAxis label="Time Period"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Amount"/>
+                    </yAxis>
+                </LineChart>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

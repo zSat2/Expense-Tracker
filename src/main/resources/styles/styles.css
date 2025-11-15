@@ -1,0 +1,125 @@
+.main-container {
+    -fx-background-color: #f5f5f5;
+}
+
+.section-header {
+    -fx-fill: #2c3e50;
+}
+
+.form-grid {
+    -fx-background-color: white;
+    -fx-padding: 15;
+    -fx-background-radius: 5;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 3);
+}
+
+.form-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #34495e;
+}
+
+.form-field {
+    -fx-pref-height: 35;
+    -fx-background-radius: 4;
+}
+
+.text-field, .text-area {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #dee2e6;
+    -fx-border-radius: 4;
+}
+
+.text-field:focused, .text-area:focused {
+    -fx-background-color: white;
+    -fx-border-color: #4dabf7;
+}
+
+.button-primary {
+    -fx-background-color: #4dabf7;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20;
+    -fx-background-radius: 4;
+}
+
+.button-primary:hover {
+    -fx-background-color: #3793dd;
+}
+
+.button-secondary {
+    -fx-background-color: #6c757d;
+    -fx-text-fill: white;
+    -fx-padding: 8 20;
+    -fx-background-radius: 4;
+}
+
+.button-secondary:hover {
+    -fx-background-color: #5a6268;
+}
+
+.button-danger {
+    -fx-background-color: #dc3545;
+    -fx-text-fill: white;
+    -fx-padding: 8 20;
+    -fx-background-radius: 4;
+}
+
+.button-danger:hover {
+    -fx-background-color: #c82333;
+}
+
+.expense-table {
+    -fx-background-color: white;
+    -fx-background-radius: 5;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 3);
+}
+
+.expense-table .column-header {
+    -fx-background-color: #4dabf7;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.expense-table .column-header .label {
+    -fx-text-fill: white;
+    -fx-padding: 10 5;
+}
+
+.expense-table .table-row-cell:odd {
+    -fx-background-color: #f8f9fa;
+}
+
+.expense-table .table-row-cell:selected {
+    -fx-background-color: #e3f2fd;
+}
+
+/* Date Picker Styling */
+.date-picker {
+    -fx-background-color: transparent;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: #4dabf7;
+    -fx-background-radius: 0 4 4 0;
+}
+
+.date-picker .arrow-button:hover {
+    -fx-background-color: #3793dd;
+}
+
+.date-picker .arrow-button .arrow {
+    -fx-background-color: white;
+}
+
+.date-picker .cell {
+    -fx-background-color: white;
+}
+
+.date-picker .cell:hover {
+    -fx-background-color: #e3f2fd;
+}
+
+.date-picker .cell:selected {
+    -fx-background-color: #4dabf7;
+    -fx-text-fill: white;
+}
